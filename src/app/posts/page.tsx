@@ -8,7 +8,7 @@ export interface PostProps {
   body: string;
 }
 
-
+export const revalidate = 60;
 
 export default async function PostsPage() {
 
@@ -20,7 +20,12 @@ export default async function PostsPage() {
     'use server'
     console.log("CLICOU...")
 
-    const response = await fetch('https://jsonplaceholder.typicode.com/posts')
+    const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+      cache: "force-cache",
+      next: {
+        revalidate: 60
+      }
+    })
     const data: PostProps[] = await response.json()
     console.log(data[0])
   }
