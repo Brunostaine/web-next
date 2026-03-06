@@ -1,6 +1,7 @@
+import Link from "next/link";
 
 
-interface PostProps {
+export interface PostProps {
   userId: number;
   id: number;
   title: string;
@@ -55,6 +56,7 @@ export default async function PostsPage() {
           <div className="bg-gray-200 p-4 rounded-md" key={post.id}>
             <h2 className="font-bold">{post.title}</h2>
             <p>{post.body}</p>
+            <Link href={`/posts/${post.id}`}>Ver detalhes</Link>
           </div>
         ))}
       </div>
